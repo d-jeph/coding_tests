@@ -93,4 +93,76 @@ def selection_sort(arr: List[int]) -> List[int]:
     return arr
 
 
-print(selection_sort(test_arr))
+# print(selection_sort(test_arr))
+
+
+def binary_search(arr: list[int], target: int) -> int:
+    # WRITE YOUR BRILLIANT CODE HERE
+    arr_len = len(arr)
+    left_pointer = 0
+    right_pointer = arr_len - 1
+
+    while left_pointer <= right_pointer:
+        mid_index = (left_pointer + right_pointer) // 2
+        if arr[mid_index] == target:
+            return mid_index
+        if arr[mid_index] < target:
+            left_pointer = mid_index + 1
+        else:
+            right_pointer = mid_index - 1
+    return -1
+
+
+# print(binary_search([1, 2, 3, 5, 6, 9], 3))
+
+
+def find_boundary(arr: list[bool]) -> int:
+    """
+    An array of boolean values is divided into two sections: The left section consists of all false, and the right section consists of all true. Find the First True in a Sorted Boolean Array of the right section, i.e., the index of the first true element. If there is no true element, return -1.
+
+    Input: arr = [false, false, true, true, true]
+
+    Output: 2
+
+    Explanation: The first true's index is 2.
+
+    Time Complexity: O(log(n))
+    Space Complexity: O(1)
+    """
+    left, right = 0, len(arr) - 1
+    boundary_index = -1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid]:
+            boundary_index = mid
+            right = mid - 1
+        else:
+            left = mid + 1
+
+    return boundary_index
+
+
+# print(find_boundary([False, False, False, False, True, True]))
+
+
+def first_not_smaller(arr: list[int], target: int) -> int:
+    # WRITE YOUR BRILLIANT CODE HERE
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        print(f"mid={mid}, left={left}")
+
+        if arr[mid] < target:
+            left = mid + 1
+        elif arr[mid] > target:
+            right = mid - 1
+        else:
+            return mid
+
+    return 0
+
+
+print(first_not_smaller([1, 2, 3, 5, 6, 9], 4))
